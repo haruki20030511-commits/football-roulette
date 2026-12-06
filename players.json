@@ -1,0 +1,35 @@
+{
+  "demo": true,
+  "players": [
+    {
+      "name": "Erling Haaland",
+      "club": "Manchester City",
+      "league": "Premier League"
+    },
+    {
+      "name": "Phil Foden",
+      "club": "Manchester City",
+      "league": "Premier League"
+    },
+    {
+      "name": "Bukayo Saka",
+      "club": "Arsenal",
+      "league": "Premier League"
+    },
+    {
+      "name": "Kylian Mbappé",
+      "club": "Real Madrid",
+      "league": "La Liga"
+    },
+    {
+      "name": "Lamine Yamal",
+      "club": "Barcelona",
+      "league": "La Liga"
+    },
+    {
+      "name": "Harry Kane",
+      "club": "Bayern München",
+      "league": "Bundesliga"
+    }
+  ]
+}
