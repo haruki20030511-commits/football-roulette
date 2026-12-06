@@ -1,0 +1,28 @@
+name: API connection test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API connection
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request
+          key = os.environ.get("API_FOOTBALL_KEY")
+          if not key:
+              raise SystemExit("API_FOOTBALL_KEY is missing")
+          req = urllib.request.Request("https://v3.football.api-sports.io/status", headers={"x-apisports-key": key})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              data = json.load(r)
+          if data.get("errors") or not data.get("response"):
+              raise SystemExit("API returned an error")
+          print("API connection successful")
+          requests = data["response"].get("requests", {})
+          print("Daily request limit:", requests.get("limit_day", "unknown"))
+          print("Requests used:", requests.get("current", "unknown"))
+          PY
